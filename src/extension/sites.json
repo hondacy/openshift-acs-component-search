@@ -1,0 +1,41 @@
+{
+  "saved-sites": [
+    {
+      "name": "Google search",
+      "url": "https://www.google.com",
+      "elements": [
+        {
+          "selector": "textarea[name='q']",
+          "action": "type",
+          "value": "Hello World"
+        },
+        {
+          "selector": "input[name='btnK']",
+          "action": "click",
+          "clickMethod": "focusAndClick"
+        }
+      ]
+    },
+    {
+      "name": "Example login",
+      "url": "https://example.com/login",
+      "elements": [
+        {
+          "selector": "#username",
+          "action": "type",
+          "value": "my-user"
+        },
+        {
+          "selector": "#password",
+          "action": "type",
+          "value": "my-pass"
+        },
+        {
+          "selector": "button[type='submit']",
+          "action": "click",
+          "clickMethod": "fullSequence"
+        }
+      ]
+    }
+  ]
+}
