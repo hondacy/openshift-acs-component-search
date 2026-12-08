@@ -36,6 +36,18 @@
       .primary:hover {
         background: var(--accent-hover);
       }
+      .secondary {
+        width: 100%;
+        margin-top: 8px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      .secondary:hover {
+        border-color: var(--accent);
+      }
       .section-label {
         margin: 14px 0 6px;
         font-size: 11px;
@@ -100,6 +112,8 @@
     <ul id="siteList">
       <li class="empty">Loading…</li>
     </ul>
+
+    <button id="manageSites" class="secondary">Manage sites…</button>
 
     <div id="status"></div>
 

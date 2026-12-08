@@ -7,6 +7,23 @@
 
 const LOG = "[FillerPro:bg]";
 
+// Seed chrome.storage from the bundled sites.json the first time the extension
+// is installed, so the options page has something to show. After that, the
+// options page is the source of truth and sites.json is ignored.
+chrome.runtime.onInstalled.addListener(async () => {
+  const stored = await chrome.storage.local.get("saved-sites");
+  if (Array.isArray(stored["saved-sites"])) return;
+  try {
+    const res = await fetch(chrome.runtime.getURL("sites.json"));
+    const config = await res.json();
+    const sites = config["saved-sites"] || config.savedSites || [];
+    await chrome.storage.local.set({ "saved-sites": sites });
+    console.log(`${LOG} seeded ${sites.length} site(s) from sites.json`);
+  } catch (err) {
+    console.warn(`${LOG} could not seed from sites.json:`, err);
+  }
+});
+
 // Tabs we opened and still need to run, keyed by tabId -> saved-site url.
 const pendingRuns = new Map();
 

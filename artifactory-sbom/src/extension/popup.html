@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --border: #d4d4d8;
+        --muted: #6b7280;
+      }
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 12px;
+        font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 10px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .primary {
+        width: 100%;
+        padding: 9px 10px;
+        border: none;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+      }
+      .primary:hover {
+        background: var(--accent-hover);
+      }
+      .secondary {
+        width: 100%;
+        margin-top: 8px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      .secondary:hover {
+        border-color: var(--accent);
+      }
+      .section-label {
+        margin: 14px 0 6px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 280px;
+        overflow-y: auto;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .site {
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      .site:hover {
+        border-color: var(--accent);
+      }
+      .site .name {
+        font-weight: 600;
+        display: block;
+      }
+      .site .url {
+        color: var(--muted);
+        font-size: 11px;
+        word-break: break-all;
+      }
+      .site .meta {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      #status {
+        margin-top: 10px;
+        min-height: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .empty {
+        color: var(--muted);
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Filler Pro</h1>
+
+    <button id="fillCurrent" class="primary">Fill current tab now</button>
+
+    <div class="section-label">Saved sites</div>
+    <ul id="siteList">
+      <li class="empty">Loading…</li>
+    </ul>
+
+    <button id="manageSites" class="secondary">Manage sites…</button>
+
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

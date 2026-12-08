@@ -111,21 +111,31 @@ function renderSites(sites) {
   }
 }
 
+// Live config from storage; falls back to bundled sites.json before seeding.
+async function loadSites() {
+  const stored = await chrome.storage.local.get("saved-sites");
+  if (Array.isArray(stored["saved-sites"])) return stored["saved-sites"];
+  const res = await fetch(chrome.runtime.getURL("sites.json"));
+  const config = await res.json();
+  return config["saved-sites"] || config.savedSites || [];
+}
+
 async function init() {
   document
     .getElementById("fillCurrent")
     .addEventListener("click", fillCurrentTab);
+  document
+    .getElementById("manageSites")
+    .addEventListener("click", () => chrome.runtime.openOptionsPage());
 
   try {
-    const res = await fetch(chrome.runtime.getURL("sites.json"));
-    const config = await res.json();
-    const sites = config["saved-sites"] || config.savedSites || [];
+    const sites = await loadSites();
     renderSites(sites);
   } catch (err) {
     listEl.innerHTML = "";
     const li = document.createElement("li");
     li.className = "empty";
-    li.textContent = "Could not load sites.json.";
+    li.textContent = "Could not load saved sites.";
     listEl.appendChild(li);
     console.warn("[FillerPro:popup]", err);
   }

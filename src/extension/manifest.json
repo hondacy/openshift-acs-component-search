@@ -3,7 +3,7 @@
   "name": "Filler Pro",
   "version": "1.0",
   "description": "Auto-fill inputs and press buttons on configured pages. Driven by an editable sites.json.",
-  "permissions": ["scripting", "activeTab", "tabs"],
+  "permissions": ["scripting", "activeTab", "tabs", "storage"],
   "host_permissions": ["<all_urls>"],
   "background": {
     "service_worker": "background.js"
@@ -11,6 +11,10 @@
   "action": {
     "default_title": "Filler Pro",
     "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   },
   "content_scripts": [
     {

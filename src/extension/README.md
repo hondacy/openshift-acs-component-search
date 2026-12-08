@@ -14,10 +14,34 @@ Click the extension's toolbar icon to open the popup:
 
 - **Fill current tab now** — runs the saved-site whose `url` matches the active
   tab. (Injects the content script if the page was already open.)
-- **Saved sites** — a list built from `sites.json`. Click one to run its
-  fill/click sequence. If the active tab is already on a matching page it's
-  **reused** (runs immediately); otherwise the site opens in a **new tab** and
-  runs automatically once the page has finished loading.
+- **Saved sites** — your list of sites. Click one to run its fill/click
+  sequence. If the active tab is already on a matching page it's **reused**
+  (runs immediately); otherwise the site opens in a **new tab** and runs
+  automatically once the page has finished loading.
+- **Manage sites…** — opens the options page to add, edit, or remove sites.
+
+## Managing sites (options page)
+
+Open it from the popup's **Manage sites…** button, or right-click the toolbar
+icon → **Options**. There you can:
+
+- **Add / edit a site** — give it a name and URL, then add steps. Each step is
+  either a *type* (selector + value) or a *click* (selector + click method +
+  optional delay).
+- **Remove** a site.
+- **Download backup** — one click saves all your sites to a timestamped
+  `.json` file. (Also under *Advanced*: export to a textarea, import JSON to
+  bulk-replace, or reset to the bundled defaults.)
+
+Changes save instantly and the popup/content script use them right away — no
+extension reload needed.
+
+### Where the config lives
+
+The live config is stored in `chrome.storage.local`. `sites.json` is only the
+**seed**: it's loaded into storage on first install and used by *Reset to
+defaults*. Editing `sites.json` after install has no effect unless you reset or
+re-import — manage sites through the options page instead.
 
 ## Install (unpacked)
 
@@ -27,7 +51,10 @@ Click the extension's toolbar icon to open the popup:
 4. Edit `sites.json`, then hit the **reload** button on the extension card to
    pick up changes.
 
-## Configuring sites — `sites.json`
+## Config shape (`sites.json` seed / import-export)
+
+The options page is the normal way to edit sites. This is the underlying shape,
+which `sites.json` and the Advanced import/export use:
 
 ```json
 {
@@ -87,8 +114,9 @@ prefix, and missing elements / unknown methods log warnings.
 
 ## Files
 
-- `manifest.json` — MV3 manifest; popup action, content script on `<all_urls>`, `sites.json` web-accessible.
-- `popup.html` / `popup.js` — toolbar popup: "Fill current tab" + saved-site list.
-- `background.js` — service worker: opens a chosen site in a new tab and triggers its sequence once loaded.
+- `manifest.json` — MV3 manifest; popup action, options page, content script on `<all_urls>`, `sites.json` web-accessible.
+- `popup.html` / `popup.js` — toolbar popup: "Fill current tab", saved-site list, "Manage sites".
+- `options.html` / `options.js` — add / edit / remove sites; import / export / reset.
+- `background.js` — service worker: seeds storage from `sites.json`, opens a chosen site (reusing the current tab if it matches) and triggers its sequence once loaded.
 - `content.js` — the engine: runs on demand, waits for elements, types, clicks.
-- `sites.json` — your editable config.
+- `sites.json` — seed/default config (loaded into storage on first install).

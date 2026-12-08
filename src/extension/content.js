@@ -215,10 +215,18 @@
     console.log(`${LOG} done (${elements.length} step(s))`);
   }
 
+  // Live config lives in chrome.storage.local (edited via the options page).
+  // Falls back to the bundled sites.json before the first seed.
   async function loadSites() {
-    const res = await fetch(chrome.runtime.getURL("sites.json"));
-    const config = await res.json();
-    return config["saved-sites"] || config.savedSites || [];
+    const stored = await chrome.storage.local.get("saved-sites");
+    if (Array.isArray(stored["saved-sites"])) return stored["saved-sites"];
+    try {
+      const res = await fetch(chrome.runtime.getURL("sites.json"));
+      const config = await res.json();
+      return config["saved-sites"] || config.savedSites || [];
+    } catch {
+      return [];
+    }
   }
 
   // Run every saved-site whose `url` matches the current page.
