@@ -8,6 +8,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+# Ship the application code (the "src" folder) inside the image.
+COPY src/ ./src/
 
-CMD ["python", "app.py"]
+ENTRYPOINT ["python", "src/list_xray_indexing.py"]

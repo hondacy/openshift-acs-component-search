@@ -1,0 +1,46 @@
+# A script to find repositories not covered by a security policy.
+# Method: match: security_policies: policy names from /xray/api/v1/policies where the policy type is security.   covered_repos: repository keys referenced in watches from /xray/api/v2/watches that include at least one policy in security_policies.unattached_repos: all Artifactory repositories whose key is not in covered_repos
+
+
+import os
+import requests
+
+host = os.environ["JFROG_HOST"].rstrip("/")
+headers = {"Authorization": f"Bearer {os.environ['JFROG_TOKEN']}"}
+
+repos = requests.get(f"{host}/artifactory/api/repositories", headers=headers, timeout=30).json()
+policies = requests.get(f"{host}/xray/api/v1/policies", headers=headers, timeout=30).json()
+watches = requests.get(f"{host}/xray/api/v2/watches", headers=headers, timeout=30).json()
+
+security_policy_names = {
+    p["name"] for p in policies
+    if str(p.get("type", "")).lower() == "security"
+}
+
+covered_repos = set()
+all_repos_watched_by_security = False
+
+for watch in watches:
+    watch_policies = {
+        item.get("name")
+        for item in watch.get("policies", [])
+        if item.get("name") in security_policy_names
+    }
+    if not watch_policies:
+        continue
+
+    resources = watch.get("project_resources", {}).get("resources", [])
+    for res in resources:
+        if res.get("type") == "repository":
+            repo_name = res.get("name")
+            if repo_name:
+                covered_repos.add(repo_name)
+        elif res.get("type") == "all-repositories":
+            all_repos_watched_by_security = True
+
+if all_repos_watched_by_security:
+    unattached = []
+else:
+    unattached = [r["key"] for r in repos if r.get("key") not in covered_repos]
+
+print("Repositories not attached to a security policy:", unattached)

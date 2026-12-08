@@ -1,0 +1,7 @@
+# Unrelated browser-extension copy that lives under src/ — keep it out of the
+# Python API image. Remove this line if you do want it shipped.
+src/extension/
+
+__pycache__/
+*.pyc
+.git/
